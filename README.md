@@ -1,23 +1,30 @@
 # Zea · 航海贸易地图
 
-## 0.5.1更新
-
-进入World默认不自动弹窗，使用`Shift+T`或原入口手动打开。保留已有客户端显式选择；曾保存开启的浏览器需在设置中取消勾选一次。Runtime初始化与后台工作照常进行。关闭按钮恢复右上角紧凑布局。
-
-从0.5.0升级不改变规则、存档或协议，无需迁移、新建局或初始化清档。103项Node测试、19个脚本及136文件安装包检查通过；78项贸易／海战非回环HTTP浏览器联合检查通过。另有27项标题栏回归，包含重现旧版全宽关闭按钮、1200／680／560宽度布局、鼠标关闭与重开、后台Runtime保留。 均非真实FVTT双客户端验收。
-
-
-Foundry VTT v12 独立测试模组，当前 **0.5.1 Pre-release**。80×80地下海地图、共享商队「重装SS Sharknado」、港口贸易、Bonus/Cup、NPC背景订单与日历。
+Foundry VTT v12 独立模组，当前 **0.6.3 Pre-release**。包含 80×80 地下海地图、共享商队「重装SS Sharknado」、港口贸易、NPC 背景订单与日历。
 
 ## 安装与更新
 
-Setup → Add-on Modules → Install Module → Manifest URL：
+在 Foundry Setup 中打开 Add-on Modules，选择 Install Module，将以下地址粘贴至 Manifest URL。已安装的用户可直接检查更新。
 
 ```text
 https://raw.githubusercontent.com/litchicalpis/zea-trade-map/main/module.json
 ```
 
-完整安装包、清单和校验表见 [v0.5.1 Release](https://github.com/litchicalpis/zea-trade-map/releases/tag/v0.5.1)。默认分支仅托管README和更新清单，完整代码、资源、工具和说明均在Release安装ZIP中。不要使用自动生成的Source code ZIP；旧Release保留。Word玩家手册只在本地保存，不在仓库或Release中发布。
+[v0.6.3 发布页](https://github.com/litchicalpis/zea-trade-map/releases/tag/v0.6.3) 提供完整安装包 `zea-trade-map-v0.6.3.zip`、清单和 SHA-256 校验表。默认分支仅托管 README 和清单，代码、资源与迁移工具在安装包中。请勿使用 GitHub 自动生成的 Source code ZIP。旧版本保留，Word 玩家手册仅在本地保存。
+
+进入 World 后用 `Shift+T`、左侧船形按钮或模组设置打开海图。默认关闭自动弹窗，保留各客户端原有偏好。
+
+升级前请备份 World，所有 GM 和玩家一起更新并刷新。0.5.0、0.5.1 和 0.6.x 的战役与快照可直接载入，无需初始化。旧档保留已走步数，过去的日期不补算等待时间。0.3.2 至 0.4.5 的战役须先按包内 `docs/UPGRADE-0.5.0.md` 转换。
+
+## 0.6.3 航行与遭遇
+
+- 海图将实时视野和已探索的海域分开显示。GM 可调整视野半径，玩家只能看见圈内的游荡 Boss。
+- 商队和 Boss 支持八向移动，斜走一格也只用 1 点行动力。每天 5 轮，常速每步一轮，涡轮每两步一轮。可在日内提速，按开启时点折算补给，日末向上取整。
+- GM 可投放和移除 10 种游荡 Boss。瞭望栏显示部分攻击的预警和路线。遇到追击的海盗时，可从货舱抛出一张商品卡引开它。
+- 驶入港口格后点击「停靠」，立即解除追击和攻击锁定。普通港和贸易港都能避险。离港后可重新被发现。
+- 点击「下一天」会在原地等完当天剩余时间。全天未动时，Boss 行动 5 次。海上等待仍有遭遇和中炮风险，海图与日历会显示结果。
+
+详见安装包内的 `docs/ROAMING.md` 和 `docs/TURBO.md`。
 
 ## 保留的0.5.0功能
 
@@ -31,8 +38,10 @@ https://raw.githubusercontent.com/litchicalpis/zea-trade-map/main/module.json
 
 规则Schema升级为5；**0.3.2–0.4.5旧战役不会自动覆盖**。先备份World，再在GM管理导出原始存档封装，使用安装包 `tools/migrate-rules.mjs` 离线转换，最后导入新副本。保留实例、Echo、日期、航线、RNG及所有快照；既有陈酿今后按新价出售，旧账不重算。加密format1使用 `tools/migrate-vault.mjs` 和原口令转换；0.3.0/0.3.1不支持本次迁移。详见包内 `docs/UPGRADE-0.5.0.md`。
 
-## 先前版本的验证与边界
+## 验证与使用范围
 
-100项自动测试、136文件／19脚本打包检查、78项非回环HTTP双包浏览器检查通过。浏览器使用模拟Foundry API，不代表真实World、权限或服务器网络验收。发布不自动更新Foundry服务器；请备份并在独立测试World复验，全部GM／PC一起更新刷新。
+184 项 Node 测试、129 项浏览器联合检查和 27 项窗口标题栏检查均通过。安装包共 142 个文件，含 23 个脚本，已通过打包校验。
 
-支持HTTP和HTTPS；format2明文压缩、协议2未签名，只适合可信会话，不承诺原始Journal保密或抗恶意客户端。素材沿用原来源与权利，不额外授予再分发许可。
+浏览器测试使用模拟 Foundry API。真实 World 的联机、权限和服务端网络仍待验收，请先在独立测试 World 复验。发布不会自动更新服务器。
+
+支持 HTTP 和 HTTPS。存档采用 format 2 明文压缩，协议 2 消息未签名。请仅在可信会话使用，勿向玩家分享 GM 存档。素材沿用原来源与权利，不额外授予再分发许可。
